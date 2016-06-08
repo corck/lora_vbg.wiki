@@ -32,15 +32,15 @@ Next modify the config files
         "forward_crc_disabled": true
     }
 
-    # Modify local_conf.json in /etc/pkt_fwd
-   { 
-    "gateway_conf" : {
-        "gateway_ID": "9d42000db93e83a9",
+     # Modify local_conf.json in /etc/pkt_fwd
+     { 
+      "gateway_conf" : {
+         "gateway_ID": "9d42000db93e83a9",
         "server_address": "router.eu.thethings.network",
         "serv_port_up": 1700,
         "serv_port_down": 1700
      } 
-   }
+    }
 
 Test your setup by running the installed paket forwarder manually
 
