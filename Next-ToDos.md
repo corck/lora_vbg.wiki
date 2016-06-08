@@ -8,4 +8,4 @@ LinkLabs:
 Arduino LoRa Shield:
 - change payload from static to dynamic: temp. sensor e.g.
 - use serial print out for status / error info
-- 
+- check ino sources for downlink
