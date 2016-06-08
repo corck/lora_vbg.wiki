@@ -10,9 +10,11 @@ Here's a quick guide to configure the link labs router
 
 First stop the LL paket forwarder
 
-   supervisorctl stop pkt-fwd
+    supervisorctl stop pkt-fwd
 
-   # Modify global_conf.json in /etc/pkt_fwd
+Next modify the config files
+
+    # Modify global_conf.json in /etc/pkt_fwd
    
        "gateway_conf": {
         "gateway_ID": "YOURID",
@@ -40,11 +42,57 @@ First stop the LL paket forwarder
      } 
    }
 
-Test your setup by running the install paket forwarder manually
+Test your setup by running the installed paket forwarder manually
 
+    cd /etc/pkt_fwd
     /usr/bin/basic_pkt_fwd
 
 It should start and tell you its connecting to the things network 
+
+    INFO: server hostname or IP address is configured to "router.eu.thethings.network"
+    INFO: upstream port is configured to "1700"
+    INFO: downstream port is configured to "1700"
+
+If that is working you are set up.
+
+# Configure the Router to auto connect to TTN
+
+We modify the built in service from Link Labs that is started automatically. We need to modify the config file
+to not check for VPN connection and use global configs
+ 
+   nano /etc/pkt_fwd/pkt_fwd.sh
+
+     #!/bin/bash
+    
+    cleanup()
+    {
+            # Make SURE this gets whacked.
+            pkill -9 basic_pkt_fwd
+    }
+    
+    trap cleanup EXIT
+    
+    source /etc/default/pkt_fwd
+
+    # Since the package is installed into a gold master, when it's deployed
+    # the mac address will be wrong, so update it every time we start.
+
+    MYMAC=$( cat /sys/class/net/eth1/address | tr -d ':' )
+
+    RUNNING=yes
+
+    while [ -n "${RUNNING}" ] ; do
+     
+            cd /etc/pkt_fwd
+    
+            stdbuf -oL -eL /usr/bin/basic_pkt_fwd
+    
+            RL=$( runlevel | cut -d' ' -f 2 )
+            [ "${RL}" -lt 2 -o "${RL}" -gt 5 ] && unset RUNNING
+    done
+
+    exit 0
+
 
 
 
