@@ -98,3 +98,5 @@ to not check for VPN connection and use global configs
 Start the service manually again
 
     supervisorctl start pkt-fwd
+
+If that works it will now connect to TTN automatically on each reboot / start
