@@ -96,6 +96,5 @@ to not check for VPN connection and use global configs
 
 
 
-  
-   # Start pkt forwarder
-   /usr/bin/basic_pkt_fwd 
+   # Start the service manually again
+   supervisorctl start pkt-fwd
