@@ -60,9 +60,9 @@ If that is working you are set up.
 We modify the built in service from Link Labs that is started automatically. We need to modify the config file
 to not check for VPN connection and use global configs
  
-   nano /etc/pkt_fwd/pkt_fwd.sh
+    nano /etc/pkt_fwd/pkt_fwd.sh
 
-     #!/bin/bash
+    #!/bin/bash
     
     cleanup()
     {
