@@ -95,6 +95,6 @@ to not check for VPN connection and use global configs
 
 
 
+Start the service manually again
 
-   # Start the service manually again
-   supervisorctl start pkt-fwd
+    supervisorctl start pkt-fwd
