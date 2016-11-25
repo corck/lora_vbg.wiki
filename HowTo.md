@@ -15,9 +15,10 @@ First stop the LL paket forwarder
 Next modify the config files
 
     # Modify global_conf.json in /etc/pkt_fwd
+    # YOURID is a 64bit id, something like 9d42000db93e83a9, unique to your router
    
        "gateway_conf": {
-        "gateway_ID": "YOURID",
+        "gateway_ID": "YOURID (64bit)",
         /* change with default server address/ports, or overwrite in local_conf.json */
         "server_address": "router.eu.thethings.network",
         "serv_port_up": 1700,
@@ -33,9 +34,10 @@ Next modify the config files
     }
 
      # Modify local_conf.json in /etc/pkt_fwd
+     # YOURID is a 64bit id, something like 9d42000db93e83a9, unique to your router
      { 
       "gateway_conf" : {
-         "gateway_ID": "9d42000db93e83a9",
+         "gateway_ID": "YOURID (64bit)",
         "server_address": "router.eu.thethings.network",
         "serv_port_up": 1700,
         "serv_port_down": 1700
