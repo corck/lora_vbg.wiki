@@ -95,10 +95,31 @@ to not check for VPN connection and use global configs
 
     exit 0
 
-
-
 Start the service manually again
 
     supervisorctl start pkt-fwd
 
 If that works it will now connect to TTN automatically on each reboot / start
+
+*LinkLabs Service Cleanup* 
+
+After configuring Wifi (if you need it) I don't want to have the interface and other LinkLabs services started automatically, however I'll keep them available.
+
+There are 2 services, one is to run the web server and the other one for some traffic messaging, not sure what it does exactly (I didn't care).
+
+The services are monitored by _supervisor_, so we'll modify 
+
+`/etc/supervisor/conf.d/50-llgw-msg_traf-svc.conf`
+`/etc/supervisor/conf.d/50-vlora-openvpn-svc.conf`
+
+and set `autostart = false` to not have it start by default, but we still can start it if we need it, e.g. for configuring WIFI easily.
+
+** VPN Monitoring Cron Job **
+LinkLabs has also installed it's own VPN tunnel that it monitors through a cron job. As I'm setting up my own cron job (and you might not want your router in that VPN) you need to disable the cron job.
+
+Simply delete the cron job configuration in `/etc/cron.d/ovpn_verify`
+
+`rm /etc/cron.d/ovpn_verify`.
+
+That should be it I think.
+
