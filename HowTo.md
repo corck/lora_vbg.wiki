@@ -123,3 +123,15 @@ Simply delete the cron job configuration in `/etc/cron.d/ovpn_verify`
 
 That should be it I think.
 
+# Optional - Monitor your VPN with supervisor
+
+Add the following script to your `/etc/supervisor/conf.d` directory
+
+    [program:vlora-openvpn-svc]
+    command = openvpn /etc/openvpn/vlora1.ovpn
+    autostart = true
+    autorestart = true
+    redirect_stderr = true
+    stdout_logfile = /var/log/vlora1-openvpn.log
+    stdout_logfile_maxbytes = 64MB
+    stdout_logfile_backups = 5
