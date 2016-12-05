@@ -125,7 +125,7 @@ That should be it I think.
 
 # Optional - Monitor your VPN with supervisor
 
-Add the following script to your `/etc/supervisor/conf.d` directory
+Add the following script to your `/etc/supervisor/conf.d/50-vlora-openvpn-svc.conf`
 
     [program:vlora-openvpn-svc]
     command = openvpn /etc/openvpn/vlora1.ovpn
