@@ -22,3 +22,6 @@ Taken from the [guide](https://github.com/ttn-zh/ic880a-gateway/wiki)
     cd ic880a-gateway/
     sudo ./install.sh spi
 
+# Disable the Loriot service
+
+    sudo systemctl disable loriot
