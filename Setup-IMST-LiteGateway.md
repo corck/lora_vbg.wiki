@@ -15,3 +15,10 @@ Run config to resize partition
 
 # Install the TTN client
 Taken from the [guide](https://github.com/ttn-zh/ic880a-gateway/wiki)
+
+    mkdir ttn
+    cd ttn/
+    git clone -b spi https://github.com/ttn-zh/ic880a-gateway.git ic880a-gateway
+    cd ic880a-gateway/
+    sudo ./install.sh spi
+
