@@ -60,7 +60,7 @@ with the following content
     autostart = true
     autorestart = true
     redirect_stderr = true
-    stdout_logfile = /var/log/vlora-openvpn.log
+    stdout_logfile = /home/pi/logs/vlora-openvpn.log
     stdout_logfile_maxbytes = 64MB
     stdout_logfile_backups = 5
     
