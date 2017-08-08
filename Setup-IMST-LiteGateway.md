@@ -25,3 +25,14 @@ Taken from the [guide](https://github.com/ttn-zh/ic880a-gateway/wiki)
 # Disable the Loriot service
 
     sudo systemctl disable loriot
+
+# Setup openvpn with supervisor
+Install the packages
+
+   sudo apt-get update && sudo apt-get install openvpn && sudo apt-get install supervisor
+
+Copy all vpn keys to the pi
+
+    scp vlora007.crt vlora007.key vlora.ovpn pi@10.0.0.41:~/
+
+# Install
