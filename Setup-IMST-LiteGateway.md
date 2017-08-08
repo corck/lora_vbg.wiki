@@ -64,3 +64,23 @@ with the following content
     stdout_logfile_maxbytes = 64MB
     stdout_logfile_backups = 5
     
+## Modify and setup log paths (as most of the filesystem is readonly and not persistent)
+
+    cd
+    mkdir logs/supervisor
+    touch logs/supervisor/supervisord.log
+
+## Edit supervisor log path
+  
+   sudo nano /etc/supervisor/supervisord.conf
+
+and update the log paths
+
+```
+[supervisord]
+#logfile=/var/log/supervisor/supervisord.log ; (main log file;default $CWD/supervisord.log)
+logfile=/home/pi/logs/supervisor/supervisord.log ; (main log file;default $CWD/supervisord.log)
+pidfile=/var/run/supervisord.pid ; (supervisord pidfile;default supervisord.pid)
+#childlogdir=/var/log/supervisor            ; ('AUTO' child log dir, default $TEMP)
+childlogdir=/home/pi/logs/supervisor            ; ('AUTO' child log dir, default $TEMP)
+```
