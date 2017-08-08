@@ -29,10 +29,31 @@ Taken from the [guide](https://github.com/ttn-zh/ic880a-gateway/wiki)
 # Setup openvpn with supervisor
 Install the packages
 
-   sudo apt-get update && sudo apt-get install openvpn && sudo apt-get install supervisor
+    sudo apt-get update && sudo apt-get install openvpn && sudo apt-get install supervisor
 
 Copy all vpn keys to the pi
 
-    scp vlora007.crt vlora007.key vlora.ovpn pi@10.0.0.41:~/
+    scp vlora007.crt vlora007.key vlora.ovpn ca.crt pi@10.0.0.41:~/
 
-# Install
+## Setup supervisor to monitor openvpn
+First do a quick test to see if the tunnel stays up
+
+    sudo openvpn vlora.ovpn
+
+If the tunnel stays up. Keep it up ;), set up supervisor
+
+Add the following script `/etc/supervisor/conf.d/50-vlora-openvpn-svc.conf`
+
+    nano /etc/supervisor/conf.d/50-vlora-openvpn-svc.conf
+
+with the following content
+
+    [program:vlora-openvpn-svc]
+    command = openvpn /home/pi/openvpn/vlora.ovpn
+    autostart = true
+    autorestart = true
+    redirect_stderr = true
+    stdout_logfile = /var/log/vlora-openvpn.log
+    stdout_logfile_maxbytes = 64MB
+    stdout_logfile_backups = 5
+    
