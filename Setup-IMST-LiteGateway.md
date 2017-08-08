@@ -33,7 +33,14 @@ Install the packages
 
 Copy all vpn keys to the pi
 
-    scp vlora007.crt vlora007.key vlora.ovpn ca.crt pi@10.0.0.41:~/
+    scp vlora007.crt vlora007.key vlora.ovpn ca.crt pi@10.0.0.41:~/openvpn
+
+edit and update vlora.ovpn to have an absolute path to the key files
+
+   ca /home/pi/openvpn/ca.crt
+   cert /home/pi/openvpn/vlora007.crt
+   key /home/pi/openvpn/vlora007.key
+
 
 ## Setup supervisor to monitor openvpn
 First do a quick test to see if the tunnel stays up
@@ -44,7 +51,7 @@ If the tunnel stays up. Keep it up ;), set up supervisor
 
 Add the following script `/etc/supervisor/conf.d/50-vlora-openvpn-svc.conf`
 
-    nano /etc/supervisor/conf.d/50-vlora-openvpn-svc.conf
+    sudo nano /etc/supervisor/conf.d/50-vlora-openvpn-svc.conf
 
 with the following content
 
