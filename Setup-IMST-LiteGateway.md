@@ -34,7 +34,7 @@ Taken from the [guide](https://github.com/ttn-zh/ic880a-gateway/wiki)
 
 # Disable the Loriot service
 
-    sudo systemctl disable loriot
+    sudo update-rc.d -f loriot remove
 
 # Setup openvpn with supervisor
 Install the packages
