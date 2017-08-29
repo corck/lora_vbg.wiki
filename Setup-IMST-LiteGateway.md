@@ -24,6 +24,13 @@ Run config to resize partition
     sudo raspi-config
 
 # Install the TTN client
+
+    sudo apt-get install golang
+    echo "export PATH=$PATH:/usr/local/go/bin" >> ~/.bashrc
+    source ~/.bashrc
+    git clone https://github.com/TheThingsNetwork/packet_forwarder
+    cd packet_forwarder
+
 Taken from the [guide](https://github.com/ttn-zh/ic880a-gateway/wiki)
 
     mkdir ttn
