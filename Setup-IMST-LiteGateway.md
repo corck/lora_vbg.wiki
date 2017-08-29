@@ -27,6 +27,7 @@ Run config to resize partition
 
     sudo apt-get install golang
     echo "export PATH=$PATH:/usr/local/go/bin" >> ~/.bashrc
+    echo "export GOPATH=$HOME/go" >> ~/.bashrc
     source ~/.bashrc
     git clone https://github.com/TheThingsNetwork/packet_forwarder
     cd packet_forwarder
