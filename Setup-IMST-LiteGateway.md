@@ -9,6 +9,16 @@ First get writeaccess
 
     ./enableWriteAccess.sh
 
+# Disable read only mounting
+
+... so we can have logs written
+
+    sudo nano /etc/fstab
+    # edit / partition from _ro_ to _rw_ so it looks like this
+    /dev/mmcblk0p2  /               ext4    rw,defaults,noload,noatime  0       1
+
+
+
 Run config to resize partition
 
     sudo raspi-config
