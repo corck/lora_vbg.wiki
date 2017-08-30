@@ -29,8 +29,10 @@ Run config to resize partition
     echo "export PATH=$PATH:/usr/local/go/bin" >> ~/.bashrc
     echo "export GOPATH=$HOME/go" >> ~/.bashrc
     source ~/.bashrc
-    git clone https://github.com/TheThingsNetwork/packet_forwarder
-    cd packet_forwarder
+    go get -u github.com/TheThingsNetwork/packet_forwarder
+    cd ~/go/src/github.com/TheThingsNetwork/packet_forwarder/
+    echo "PLATFORM=imst_rpi" >> ~/./github/lora_gateway/libloragw/library.cfg
+
 
 Taken from the [guide](https://github.com/ttn-zh/ic880a-gateway/wiki)
 
