@@ -24,27 +24,38 @@ Run config to resize partition
     sudo raspi-config
 
 # Install the TTN client
+We simply download the binary from Kurt's repo, thx to his [work](https://github.com/kurta241/ttn-packet-forwarder-RPI_ARM6/wiki/Build-TTN-packet-forwarder-for-Lite-Gateway), as I couldn't get it compiled. 
+Following is based on his work.
+   
+    cd 
+    wget https://github.com/kurta241/ttn-packet-forwarder-RPI_ARM6/raw/master/packet-forwarder-linux-arm-imst_rpi-native
+    chmod +x packet-forwarder-linux-arm-imst_rpi-native
+    sudo mkdir /etc/ttn
+    sudo mv packet-forwarder-linux-arm-imst_rpi-native /usr/bin/packet-forwarder
+    packet-forwarder configure /etc/ttn/ttn.yml
+    sudo mv .pktfwd.yml /etc/ttn/ttn.yml 
 
-    sudo apt-get install golang
-    echo "export PATH=$PATH:/usr/local/go/bin" >> ~/.bashrc
-    echo "export GOPATH=$HOME/go" >> ~/.bashrc
-    source ~/.bashrc
-    go get -u github.com/TheThingsNetwork/packet_forwarder
-    cd ~/go/src/github.com/TheThingsNetwork/packet_forwarder/
-    echo "PLATFORM=imst_rpi" >> ~/./github/lora_gateway/libloragw/library.cfg
+Add reset-pin to the config
+    # sudo nano /etc/ttn/ttn.yml
+    reset-pin: 5
 
+Use install-systemd script.
+    
+    wget https://raw.githubusercontent.com/TheThingsNetwork/packet_forwarder/master/scripts/rpi/install-systemd.sh
+    chmod +x install-systemd.sh
+    sudo ./install-systemd.sh /usr/bin/packet-forwarder /etc/ttn/ttn.yml 
 
-Taken from the [guide](https://github.com/ttn-zh/ic880a-gateway/wiki)
+Enable and start daemon
+   
+    sudo systemctl daemon-reload
+    sudo systemctl enable ttn-pkt-fwd
+    sudo systemctl start ttn-pkt-fwd
 
-    mkdir ttn
-    cd ttn/
-    git clone -b spi https://github.com/ttn-zh/ic880a-gateway.git ic880a-gateway
-    cd ic880a-gateway/
-    sudo ./install.sh spi
 
 # Disable the Loriot service
 
-    sudo update-rc.d -f loriot remove
+    sudo systemctl stop loriot
+    sudo systemctl disable loriot
 
 # Setup openvpn with supervisor
 Install the packages
