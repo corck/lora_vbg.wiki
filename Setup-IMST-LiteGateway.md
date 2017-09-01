@@ -109,9 +109,15 @@ and update the log paths
 
 ```
 [supervisord]
-#logfile=/var/log/supervisor/supervisord.log ; (main log file;default $CWD/supervisord.log)
-logfile=/home/pi/logs/supervisor/supervisord.log ; (main log file;default $CWD/supervisord.log)
+logfile=/var/log/supervisor/supervisord.log ; (main log file;default $CWD/supervisord.log)
 pidfile=/var/run/supervisord.pid ; (supervisord pidfile;default supervisord.pid)
-#childlogdir=/var/log/supervisor            ; ('AUTO' child log dir, default $TEMP)
-childlogdir=/home/pi/logs/supervisor            ; ('AUTO' child log dir, default $TEMP)
+childlogdir=/var/log/supervisor            ; ('AUTO' child log dir, default $TEMP)
+```
+
+# create new user vlora
+    
+```
+sudo -s
+useradd -m -d /home/vlora vlora
+passwd vlora
 ```
