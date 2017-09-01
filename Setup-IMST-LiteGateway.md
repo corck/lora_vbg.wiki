@@ -126,5 +126,5 @@ passwd vlora
 adduser vlora sudo
 
 # finally delete pi user
-deluser pi
+userdel pi
 ```
