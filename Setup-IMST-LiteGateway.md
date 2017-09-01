@@ -120,4 +120,5 @@ childlogdir=/var/log/supervisor            ; ('AUTO' child log dir, default $TEM
 sudo -s
 useradd -m -d /home/vlora vlora
 passwd vlora
+adduser vlora sudo
 ```
