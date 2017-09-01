@@ -65,12 +65,13 @@ Install the packages
 Copy all vpn keys to the pi
 
     scp vlora007.crt vlora007.key vlora.ovpn ca.crt pi@10.0.0.41:~/openvpn
+    sudo mv openvpn /opt/openvpn
 
 edit and update vlora.ovpn to have an absolute path to the key files
-
-    ca /home/pi/openvpn/ca.crt
-    cert /home/pi/openvpn/vlora007.crt
-    key /home/pi/openvpn/vlora007.key
+ 
+    ca /opt/openvpn/ca.crt
+    cert /opt/openvpn/vlora007.crt
+    key /opt/openvpn/vlora007.key
 
 
 ## Setup supervisor to monitor openvpn
@@ -86,14 +87,16 @@ Add the following script `/etc/supervisor/conf.d/50-vlora-openvpn-svc.conf`
 
 with the following content
 
-    [program:vlora-openvpn-svc]
-    command = openvpn /home/pi/openvpn/vlora.ovpn
-    autostart = true
-    autorestart = true
-    redirect_stderr = true
-    stdout_logfile = /home/pi/logs/vlora-openvpn.log
-    stdout_logfile_maxbytes = 64MB
-    stdout_logfile_backups = 5
+```
+[program:vlora-openvpn-svc]
+command = openvpn /opt/openvpn/vlora.ovpn
+autostart = true
+autorestart = true
+redirect_stderr = true
+stdout_logfile = /var/log/vlora-openvpn.log
+stdout_logfile_maxbytes = 64MB
+stdout_logfile_backups = 5
+```
     
 ## Modify and setup log paths (as most of the filesystem is readonly and not persistent)
 
