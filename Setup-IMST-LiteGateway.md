@@ -68,9 +68,9 @@ Copy all vpn keys to the pi
 
 edit and update vlora.ovpn to have an absolute path to the key files
 
-   ca /home/pi/openvpn/ca.crt
-   cert /home/pi/openvpn/vlora007.crt
-   key /home/pi/openvpn/vlora007.key
+    ca /home/pi/openvpn/ca.crt
+    cert /home/pi/openvpn/vlora007.crt
+    key /home/pi/openvpn/vlora007.key
 
 
 ## Setup supervisor to monitor openvpn
