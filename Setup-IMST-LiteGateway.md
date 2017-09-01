@@ -124,4 +124,7 @@ sudo -s
 useradd -m -d /home/vlora vlora
 passwd vlora
 adduser vlora sudo
+
+# finally delete pi user
+deluser pi
 ```
