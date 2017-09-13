@@ -62,6 +62,16 @@ Install the packages
 
     sudo apt-get update && sudo apt-get install openvpn && sudo apt-get install supervisor
 
+## Make sure supervisor log directory is created on startup
+... otherwise supervisor will not start
+
+Add following to `/etc/rc.local`
+
+    # add this BEFORE exit 0
+    if [ ! -d /var/log/supervisor ]; then
+      mkdir /var/log/supervisor/
+    fi
+
 Copy all vpn keys to the pi
 
     scp vlora007.crt vlora007.key vlora.ovpn ca.crt pi@10.0.0.41:~/openvpn
