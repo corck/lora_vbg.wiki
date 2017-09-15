@@ -141,6 +141,10 @@ userdel pi
 
 # Configuring a flashed image
 
+## Flash the micro sd card with the image
+
+   sudo dd bs=4M if=vlora.img of=/dev/mmcblk0 conv=fsync
+
 ## update hostname
 
     sudo nano /etc/hostname
