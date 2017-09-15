@@ -167,10 +167,13 @@ Cleanup the other vlora007 files
 
 ## configure on TTN
 First run the packet forwarder config
-# register on [ttn](https://console.thethingsnetwork.org/gateways) first. Set the id `vlora008` and get the Gateway key.
+
+Register on [ttn](https://console.thethingsnetwork.org/gateways) first. Set the id `vlora008` and get the Gateway key.
 
     /usr/bin/packet-forwarder configure ttn.yml
     # update the content of the generated configuration to /etc/ttn/ttn.yml
     # nano /etc/ttn/ttn.yml 
     
+## Set the new password conforming to our pattern
 
+    passwd
