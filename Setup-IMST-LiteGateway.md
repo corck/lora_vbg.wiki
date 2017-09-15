@@ -138,3 +138,27 @@ adduser vlora sudo
 # finally delete pi user
 userdel pi
 ```
+
+# Configuring a flashed image
+
+## update hostname
+
+    sudo nano /etc/hostname
+
+## copy certificates
+
+```
+scp vlora008* vlora@192.168.1.101:~/
+sudo mv vlora008* /opt/openvpn
+```
+
+## update vlora.ovpn config to new certs
+```
+sudo nano /opt/openvpn/vlora.ovpn
+# update these 2 lines
+cert /opt/openvpn/vlora008.crt
+key /opt/openvpn/vlora008.key
+
+```
+
+
